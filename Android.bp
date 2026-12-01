@@ -5,7 +5,7 @@
 soong_namespace {
 	imports: [
 		"vendor/xiaomi/camera",
-		"vendor/xiaomi/surya",
+		"vendor/xiaomi/sweet2",
 	],
 }
 
@@ -104,10 +104,20 @@ cc_prebuilt_library_shared {
 		android_arm64: {
 			srcs: ["proprietary/system/lib64/libcamera_algoup_jni.xiaomi.so"],
 			shared_libs: [
+				"libgui_shim_miuicamera",
 				"libvndksupport",
 				"libcamera_client",
 				"libcamera_metadata",
 				"libbinder",
+				"libgui",
+				"libui",
+				"libandroid",
+				"libandroid_runtime",
+				"libbase",
+				"libmedia_jni_utils",
+				"libnativehelper",
+				"libnativewindow",
+				"android.hidl.token@1.0-utils",
 				"libutils",
 				"libcutils",
 				"liblog",
@@ -133,19 +143,23 @@ cc_prebuilt_library_shared {
 		android_arm64: {
 			srcs: ["proprietary/system/lib64/libcamera_mianode_jni.xiaomi.so"],
 			shared_libs: [
+				"libgui_shim_miuicamera",
 				"libvndksupport",
-                "libcamera_client",
-                "libcamera_metadata",
-				"libgui-xiaomi",
-                "libbinder",
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libxml2",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
+				"libcamera_client",
+				"libcamera_metadata",
+				"libgui",
+				"libui",
+				"libandroid",
+				"libmedia_jni_utils",
+				"libbinder",
+				"libutils",
+				"libcutils",
+				"liblog",
+				"libxml2",
+				"libc++",
+				"libc",
+				"libm",
+				"libdl",
 			],
 		},
 	},
@@ -296,10 +310,10 @@ cc_prebuilt_library_shared {
                 "proprietary/system/lib64/libSNPE.so",
             ],
             shared_libs: [
-                "libsymphony-cpu",
+                "libsymphony-cpu_system",
                 "libdl",
                 "liblog",
-                "libc++_shared",
+                "libc++_shared_system",
                 "libc",
                 "libm",
             ],
@@ -323,7 +337,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "liblog",
-                "libc++_shared",
+                "libc++_shared_system",
                 "libc",
                 "libm",
                 "libdl",
@@ -333,6 +347,28 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     stem: "libsymphony-cpu",
+}
+
+cc_prebuilt_library_shared {
+    name: "libc++_shared_system",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system/lib64/libmotion_photo_c++_shared.so",
+            ],
+            shared_libs: [
+                "libc",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    stem: "libc++_shared",
 }
 
 cc_prebuilt_library_shared {
@@ -610,7 +646,7 @@ cc_prebuilt_library_shared {
             srcs: ["proprietary/system/lib64/libdoc_photo.so"],
             shared_libs: [
                 "liblog",
-                "libOpenCL",
+                "libOpenCL_system",
                 "libjnigraphics",
                 "libc",
                 "libz",
@@ -654,7 +690,7 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: ["proprietary/system/lib64/libmotion_photo.so"],
             shared_libs: [
-                "libc++_shared",
+                "libc++_shared_system",
                 "liblog",
                 "libjnigraphics",
                 "libc",
@@ -699,7 +735,7 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: ["proprietary/system/lib64/libmotion_photo_mace.so"],
             shared_libs: [
-                "libc++_shared",
+                "libc++_shared_system",
                 "libm",
                 "libdl",
                 "liblog",

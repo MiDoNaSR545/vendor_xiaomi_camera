@@ -49,6 +49,7 @@ PRODUCT_PACKAGES += \
     libOpenCL_system \
     libSNPE_system \
     libsymphony-cpu_system \
+    libc++_shared_system \
     libarcsoft_single_chart_calibration \
     libdoc_photo \
     libdoc_photo_c++_shared \

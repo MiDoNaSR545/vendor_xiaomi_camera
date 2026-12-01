@@ -12,3 +12,7 @@ on property:vendor.camera.watermark.en=1
     chmod 666 /mnt/vendor/persist/camera/indra_main_space_cinematic_ratio_custom_watermark.png
     chmod 666 /mnt/vendor/persist/camera/arjuna_main_space_custom_watermark.png
     chmod 666 /mnt/vendor/persist/camera/arjuna_main_space_cinematic_ratio_custom_watermark.png
+    chmod 666 /mnt/vendor/persist/camera/sweet_main_space_custom_watermark.png
+    chmod 666 /mnt/vendor/persist/camera/sweet_main_space_cinematic_ratio_custom_watermark.png
+    chmod 666 /mnt/vendor/persist/camera/sweet2_main_space_custom_watermark.png
+    chmod 666 /mnt/vendor/persist/camera/sweet2_main_space_cinematic_ratio_custom_watermark.png
